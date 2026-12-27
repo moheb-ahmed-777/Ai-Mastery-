@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="التعريف ببرنامج AI Mastery من Sunshine T Academy: 16 محاضرة تطبيقية في استخدام الذكاء الاصطناعي باحتراف دون برمجة.">
+<title>AI Mastery | البرنامج التدريبي</title>
+<style>
+:root{
+  --ink:#30343b; --muted:#68717b; --line:#e5e2dc; --paper:#fbfaf7;
+  --white:#fff; --accent:#657b70; --accent-dark:#43594f;
+  --shadow:0 12px 34px rgba(46,48,44,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+body{margin:0;background:#eeece7;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.card{
+  min-height:100svh; width:100%; padding:clamp(24px,5vw,68px);
+  display:flex; align-items:center; justify-content:center; scroll-snap-align:start;
+  scroll-snap-stop:always; border-bottom:1px solid rgba(70,70,70,.08);
+}
+.card-inner{width:min(1100px,100%);min-height:min(780px,88svh);padding:clamp(24px,4vw,54px);
+  border:1px solid rgba(70,70,70,.08);border-radius:24px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;justify-content:center}
+.c1{background:#f7f5ef}.c1 .card-inner{background:#fffefa}
+.c2{background:#e9eeeb}.c2 .card-inner{background:#f9fbfa}
+.c3{background:#f1eae0}.c3 .card-inner{background:#fcfaf6}
+.c4{background:#eceef1}.c4 .card-inner{background:#fbfbfc}
+.c5{background:#e9e6df}.c5 .card-inner{background:#faf9f6}
+.c6{background:#e8eeed}.c6 .card-inner{background:#fbfcfb}
+.c7{background:#eee9e3}.c7 .card-inner{background:#fffdfa}
+.c8{background:#e9e9e5}.c8 .card-inner{background:#fcfcfa}
+.eyebrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--accent-dark);font-size:.9rem;font-weight:700}
+.pill{border:1px solid #d9dfda;border-radius:99px;padding:4px 12px;background:#f5f7f4;color:#52665b;font-size:.82rem}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(2.4rem,6vw,5rem);line-height:1.15;margin:22px 0}
+h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.3;margin:14px 0 8px}
+h3{font-size:1.08rem;margin:0 0 10px;color:#46554d}
+.lead{font-size:clamp(1.05rem,2vw,1.3rem);color:#59616a;max-width:780px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 26px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.panel{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.panel p{margin:0;color:#59616a}
+ul{margin:0;padding-right:20px}
+li{padding:2px 0}
+.task{border-right:4px solid #82978b}
+.review{border-right:4px solid #b9a58b}
+.module{font-weight:700;color:#69766e;font-size:.95rem}
+.english{direction:ltr;unicode-bidi:embed;display:inline-block;color:#69717a;font-size:.92em;font-weight:500}
+.number{font-size:clamp(3.2rem,7vw,5.8rem);font-weight:800;color:rgba(82,105,91,.17);line-height:1}
+.footer{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:22px;color:#7a8186;font-size:.82rem}
+.progress{position:fixed;top:0;right:0;height:4px;background:#70877a;width:0;z-index:5}
+.navhint{width:auto ; height: auto;position:fixed;bottom:18px;left:18px;background:rgba(255,255,255,.9);border:1px solid #e3e0da;border-radius:9px;padding:7px 13px;font-size:.78rem;color:#59616a;z-index:4}
+.navhint a{text-align: center;justify-content: center; text-decoration: none; color: #68717b;}
+.cover .card-inner{background:#fffefa}
+.cover-kicker{letter-spacing:.04em;color:#64786d;font-weight:700}
+.cover-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:25px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{padding:18px;border-radius:16px;background:#f1f2ed;border:1px solid #e5e6df}
+.stat strong{display:block;font-size:1.7rem;color:#52685c}
+.stat span{font-size:.88rem;color:#68717b}
+.end .card-inner{background:#f9fbf8}
+@media(max-width:700px){
+ html{scroll-snap-type:y proximity}
+ .card{padding:12px;min-height:100svh}
+ .card-inner{min-height:calc(100svh - 24px);padding:22px 18px;border-radius:18px}
+ .grid,.cover-grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .footer{font-size:.75rem}
+}
+@media print{
+ html{scroll-snap-type:none}
+ .card{min-height:0;page-break-after:always;padding:16px;background:#fff!important}
+ .card-inner{min-height:0;box-shadow:none}
+ .navhint,.progress{display:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="navhint"><a href="#down">مرّر لأسفل للانتقال بين المحاضرات ↓</a></div>
+
+<section class="card cover c1">
+ <div class="card-inner">
+  <div class="cover-grid">
+   <div>
+    <div class="cover-kicker">ENG / AHMED ALI · PROGRAM OVERVIEW</div>
+    <h1>AI Mastery</h1>
+    <p class="lead">برنامج تدريبي عملي يساعدك تستخدم أدوات الذكاء الاصطناعي باحتراف في الدراسة والعمل والمشروعات، من غير الحاجة إلى كتابة كود أو امتلاك خبرة برمجية مسبقة.</p>
+    <div class="meta"><span class="pill">Professional AI</span><span class="pill">No-Code بالكامل</span><span class="pill">Beginner Friendly</span></div>
+    <p>هنبدأ بفهم الذكاء الاصطناعي وطريقة اختيار النماذج، وبعدها نتدرّب على البحث والكتابة والتصميم وتحليل البيانات وبناء سير عمل ذكي، لحد تنفيذ مشروع تطبيقي نهائي.</p>
+   </div>
+   <div class="stats">
+    <div class="stat"><strong>32</strong><span>ساعة تدريبية</span></div>
+    <div class="stat"><strong>16</strong><span>محاضرة</span></div>
+    <div class="stat"><strong>8</strong><span>أسابيع</span></div>
+    <div class="stat"><strong>2</strong><span>محاضرة أسبوعيًا</span></div>
+   </div>
+  </div>
+  <div class="footer"><span>كل محاضرة: ساعتان</span><span>تعلم تطبيقي · بدون برمجة</span></div>
+ </div>
+</section>
+
+<section class="card c2"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 01</span><span class="pill">المحاضرة 01</span></div><div class="number">01</div>
+ <h2>فهم الذكاء الاصطناعي <span class="english">Understanding Artificial Intelligence</span></h2>
+ <p class="lead">نبني أساسًا واضحًا لفهم الذكاء الاصطناعي، وما الذي يستطيع فعله وما حدوده.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">المستوى: تأسيسي</span></div>
+ <div class="grid">
+  <div class="panel"><h3>المحتوى الذي سنتعلمه</h3><ul><li>ما هو الذكاء الاصطناعي؟ وكيف يعمل بصورة عامة؟</li><li>الفرق بين AI وMachine Learning وDeep Learning وGenerative AI.</li><li>أمثلة لاستخدامات الذكاء الاصطناعي في الحياة والعمل.</li><li>حدود الذكاء الاصطناعي، والأخطاء والمعلومات غير الدقيقة (Hallucinations).</li><li>متى نستخدم AI ومتى نحتاج إلى حكم الإنسان؟</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>تجربة مهام متنوعة على أداة ذكاء اصطناعي، وملاحظة الفرق بين ما تنفذه الأداة جيدًا وما يحتاج إلى مراجعة بشرية.</p></div>
+  <div class="panel task"><h3>Task المحاضرة</h3><p>إعداد قائمة قصيرة من 5 استخدامات عملية للذكاء الاصطناعي في مجال الدراسة أو العمل، مع توضيح فائدة كل استخدام.</p></div>
+  <div class="panel review"><h3>مراجعة نهاية المحاضرة</h3><ul><li>سؤال اختيار من متعدد للتمييز بين AI وML وGenerative AI.</li><li>سؤال «اشرح» عن سبب ضرورة مراجعة مخرجات الذكاء الاصطناعي.</li></ul></div>
+ </div><div class="footer"><span>AI Foundations & Model Intelligence</span><span>01 / 16</span></div>
+</div></section>
+
+<section class="card c3"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 01</span><span class="pill">المحاضرة 02</span></div><div class="number">02</div>
+ <h2>نماذج الذكاء الاصطناعي واختيار الأنسب <span class="english">AI Models & Model Selection</span></h2>
+ <p class="lead">نتعرف على أنواع النماذج وكيف نختار النموذج المناسب للمهمة بدل استخدام أداة واحدة لكل شيء.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">تطبيق ومقارنة</span></div>
+ <div class="grid">
+  <div class="panel"><h3>المحتوى الذي سنتعلمه</h3><ul><li>نماذج النصوص والصور والصوت والفيديو.</li><li>مفهوم النماذج متعددة الوسائط (Multimodal AI).</li><li>فكرة Context Window وتأثيرها على التعامل مع السياق.</li><li>الاختلاف بين النماذج من حيث الاستخدام والقدرات.</li><li>معايير اختيار النموذج وفق المهمة وجودة الناتج.</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>مقارنة نماذج وأدوات مختلفة في مجموعة مهام، وتسجيل نقاط القوة والقيود لكل اختيار.</p></div>
+  <div class="panel task"><h3>Task المحاضرة</h3><p>إنشاء AI Model Selection Matrix يربط بين مجموعة مهام والنموذج أو نوع الأداة الأنسب لها مع سبب الاختيار.</p></div>
+  <div class="panel review"><h3>مراجعة نهاية المحاضرة</h3><ul><li>سؤال اختيار من متعدد حول النماذج متعددة الوسائط.</li><li>سؤال «اشرح» عن كيفية اختيار نموذج لمهمة محددة.</li></ul></div>
+ </div><div class="footer"><span>AI Foundations & Model Intelligence</span><span>02 / 16</span></div>
+</div></section>
+
+<section class="card c4"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 02</span><span class="pill">المحاضرة 03</span></div><div class="number">03</div>
+ <h2>أساسيات هندسة الأوامر <span class="english">Prompt Engineering Fundamentals</span></h2>
+ <p class="lead">نتعلم كيف نكتب طلبًا واضحًا ومنظمًا يساعد الأداة على فهم المطلوب وتقديم نتيجة أقرب لهدفنا.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">تدريب عملي</span></div>
+ <div class="grid">
+  <div class="panel"><h3>المحتوى الذي سنتعلمه</h3><ul><li>ما هو Prompt Engineering؟ ولماذا يؤثر في جودة النتائج؟</li><li>تحديد الدور (Role) والمهمة (Task).</li><li>إضافة السياق والجمهور المستهدف (Context & Audience).</li><li>كتابة القيود وشكل المخرجات (Constraints & Output Format).</li><li>تحويل الطلب العام إلى Prompt واضح ومحدد.</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>تحسين مجموعة أوامر ضعيفة وتحويلها إلى أوامر منظمة لمهام تعليمية ومهنية متنوعة.</p></div>
+  <div class="panel task"><h3>Task المحاضرة</h3><p>كتابة 5 Prompts باستخدام العناصر الأساسية، وتجربة كل Prompt وتقييم وضوح النتيجة.</p></div>
+  <div class="panel review"><h3>مراجعة نهاية المحاضرة</h3><ul><li>سؤال اختيار من متعدد عن عناصر الـPrompt الجيد.</li><li>سؤال «اشرح» عن أهمية إضافة السياق والقيود.</li></ul></div>
+ </div><div class="footer"><span>Prompt Engineering & Advanced Interaction</span><span>03 / 16</span></div>
+</div></section>
+
+<section class="card c5"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 02</span><span class="pill">المحاضرة 04</span></div><div class="number">04</div>
+ <h2>التعامل المتقدم مع الأوامر <span class="english">Advanced Prompting</span></h2>
+ <p class="lead">ننتقل من كتابة أمر واحد إلى إدارة حوار منظم وتحسين النتائج على مراحل.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">تطبيق متقدم</span></div>
+ <div class="grid">
+  <div class="panel"><h3>المحتوى الذي سنتعلمه</h3><ul><li>تقسيم المهام الكبيرة إلى خطوات أصغر.</li><li>توفير السياق والملفات والمعلومات اللازمة.</li><li>Iterative Prompting: مراجعة النتيجة وتحسينها تدريجيًا.</li><li>تحديد معايير لتقييم جودة المخرجات.</li><li>بناء قوالب Prompts قابلة لإعادة الاستخدام.</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>تنفيذ مهمة متعددة الخطوات، بدءًا من تحديد المطلوب وحتى مراجعة الناتج وتحسينه وفق معايير واضحة.</p></div>
+  <div class="panel task"><h3>Task المحاضرة</h3><p>تجهيز Personal Prompt Library تضم 10 أوامر منظمة ومجربة، مصنفة حسب نوع المهمة.</p></div>
+  <div class="panel review"><h3>مراجعة نهاية المحاضرة</h3><ul><li>سؤال اختيار من متعدد عن أسلوب التحسين التكراري.</li><li>سؤال «اشرح» عن فائدة تقسيم المهمة الكبيرة إلى خطوات.</li></ul></div>
+ </div><div class="footer"><span>Prompt Engineering & Advanced Interaction</span><span>04 / 16</span></div>
+</div></section>
+
+<section class="card c6"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 03</span><span class="pill">المحاضرة 05</span></div><div class="number">05</div>
+ <h2>البحث باستخدام الذكاء الاصطناعي <span class="english">AI-Powered Research</span></h2>
+ <p class="lead">نستخدم AI لتسريع البحث، مع الحفاظ على التحقق من المعلومات والاعتماد على مصادر موثوقة.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">بحث وتحقق</span></div>
+ <div class="grid">
+  <div class="panel"><h3>المحتوى الذي سنتعلمه</h3><ul><li>تحويل الفكرة إلى سؤال بحث واضح.</li><li>البحث وجمع المعلومات من مصادر مناسبة.</li><li>تقييم موثوقية المصدر وتاريخه وصلته بالموضوع.</li><li>التحقق المتقاطع من المعلومات المهمة.</li><li>تنظيم المراجع وإضافة الاستشهادات.</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>تنفيذ بحث قصير بمساعدة AI، ثم فتح المصادر الأصلية ومراجعة أهم الادعاءات قبل استخدامها.</p></div>
+  <div class="panel task"><h3>Task المحاضرة</h3><p>إعداد Professional Research Brief قصير يتضمن سؤال البحث، أهم النتائج، وروابط المصادر التي تم التحقق منها.</p></div>
+  <div class="panel review"><h3>مراجعة نهاية المحاضرة</h3><ul><li>سؤال اختيار من متعدد عن تقييم موثوقية المصادر.</li><li>سؤال «اشرح» عن سبب التحقق من المعلومة من مصدرها الأصلي.</li></ul></div>
+ </div><div class="footer"><span>AI Research & Knowledge Management</span><span>05 / 16</span></div>
+</div></section>
+
+<section class="card c7"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 03</span><span class="pill">المحاضرة 06</span></div><div class="number">06</div>
+ <h2>المستندات وإدارة المعرفة <span class="english">Documents & Knowledge Management</span></h2>
+ <p class="lead">نتعلم كيف نستفيد من الملفات والمستندات في استخراج المعلومات وتلخيصها وتنظيمها.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">التعامل مع الملفات</span></div>
+ <div class="grid">
+  <div class="panel"><h3>المحتوى الذي سنتعلمه</h3><ul><li>التعامل مع ملفات PDF وWord.</li><li>استخراج المعلومات والإجابة عن أسئلة من المستندات.</li><li>تلخيص المستندات الطويلة بصورة منظمة.</li><li>مقارنة أكثر من ملف أو مصدر.</li><li>تنظيم المعرفة والملاحظات الناتجة عن الملفات.</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>استخدام مستندات تدريبية لاستخراج النقاط الأساسية، ثم إعداد ملخص ومقارنة بين محتويين.</p></div>
+  <div class="panel task"><h3>Task المحاضرة</h3><p>إعداد ملخص منظم لمستند، مع قائمة بأهم النقاط والأسئلة التي تحتاج إلى مراجعة.</p></div>
+  <div class="panel review"><h3>مراجعة نهاية المحاضرة</h3><ul><li>سؤال اختيار من متعدد عن استخدام AI في تحليل المستندات.</li><li>سؤال «اشرح» عن كيفية التأكد من أن الملخص لم يُسقط معلومة مهمة.</li></ul></div>
+ </div><div class="footer"><span>AI Research & Knowledge Management</span><span>06 / 16</span></div>
+</div></section>
+
+<section class="card c8"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 04</span><span class="pill">المحاضرة 07</span></div><div class="number">07</div>
+ <h2>الكتابة المهنية باستخدام AI <span class="english">AI for Professional Writing</span></h2>
+ <p class="lead">نستخدم الذكاء الاصطناعي في إعداد نصوص عملية واضحة ومناسبة للمواقف المهنية المختلفة.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">كتابة وتحرير</span></div>
+ <div class="grid">
+  <div class="panel"><h3>المحتوى الذي سنتعلمه</h3><ul><li>كتابة التقارير المهنية.</li><li>إعداد رسائل البريد الإلكتروني والخطابات.</li><li>كتابة محاضر الاجتماعات وتلخيصها.</li><li>إعادة الصياغة والتدقيق وتحسين الأسلوب.</li><li>تكييف اللغة والنبرة حسب الجمهور والغرض.</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>إنتاج مجموعة مستندات قصيرة لسيناريو عمل افتراضي، ثم مراجعتها وتحسينها.</p></div>
+  <div class="panel task"><h3>Task المحاضرة</h3><p>إعداد حزمة كتابة مهنية تضم رسالة رسمية وتقريرًا مختصرًا ومحضر اجتماع.</p></div>
+  <div class="panel review"><h3>مراجعة نهاية المحاضرة</h3><ul><li>سؤال اختيار من متعدد عن اختيار النبرة المناسبة للرسالة.</li><li>سؤال «اشرح» عن دور المراجعة البشرية قبل إرسال مستند مهني.</li></ul></div>
+ </div><div class="footer"><span>AI for Professional Productivity</span><span>07 / 16</span></div>
+</div></section>
+
+<section class="card c1"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 04</span><span class="pill">المحاضرة 08</span></div><div class="number">08</div>
+ <h2>العروض التقديمية والتواصل <span class="english">AI for Presentations & Communication</span></h2>
+ <p class="lead">نحوّل الأفكار والمعلومات إلى عروض منظمة ورسائل واضحة يسهل تقديمها ومناقشتها.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">عرض وتواصل</span></div>
+ <div class="grid">
+  <div class="panel"><h3>المحتوى الذي سنتعلمه</h3><ul><li>تحديد هدف العرض والجمهور المستهدف.</li><li>بناء Storyline وتسلسل منطقي للأفكار.</li><li>تحويل المعلومات إلى شرائح واضحة.</li><li>إعداد Executive Summary.</li><li>تحسين أسلوب العرض والتواصل.</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>تحويل موضوع أو تقرير إلى مخطط عرض تقديمي، ثم تطويره إلى عرض مختصر قابل للتقديم.</p></div>
+  <div class="panel task"><h3>Task المحاضرة</h3><p>إعداد عرض تقديمي قصير مع ملخص تنفيذي يوضح الفكرة والنتائج الأساسية.</p></div>
+  <div class="panel review"><h3>مراجعة نهاية المحاضرة</h3><ul><li>سؤال اختيار من متعدد عن ترتيب عناصر العرض.</li><li>سؤال «اشرح» عن أهمية تحديد الجمهور قبل إعداد الشرائح.</li></ul></div>
+ </div><div class="footer"><span>AI for Professional Productivity</span><span>08 / 16</span></div>
+</div></section>
+
+<section class="card c2"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 05</span><span class="pill">المحاضرة 09</span></div><div class="number">09</div>
+ <h2>إنشاء الصور والتصميم بالذكاء الاصطناعي <span class="english">AI Image Generation & Visual Design</span></h2>
+ <p class="lead">نتعلم تحويل الوصف المكتوب إلى صور وأفكار بصرية تخدم المحتوى والعروض والتصميم.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">إبداع بصري</span></div>
+ <div class="grid">
+  <div class="panel"><h3>المحتوى الذي سنتعلمه</h3><ul><li>مبادئ كتابة Image Prompts.</li><li>تحديد الموضوع والتكوين (Composition).</li><li>اختيار الأسلوب البصري (Style) والإضاءة والأجواء.</li><li>تطوير الوصف للوصول إلى نتيجة أقرب للمطلوب.</li><li>استخدام الصور في العروض والمحتوى البصري.</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>إنشاء مجموعة صور لغرض محدد، ومقارنة النتائج بعد تعديل عناصر الوصف.</p></div>
+  <div class="panel task"><h3>Task المحاضرة</h3><p>تصميم مجموعة مرئية صغيرة لحملة أو فكرة تعليمية باستخدام أوامر مكتوبة ومنظمة.</p></div>
+  <div class="panel review"><h3>مراجعة نهاية المحاضرة</h3><ul><li>سؤال اختيار من متعدد عن عناصر وصف الصورة.</li><li>سؤال «اشرح» عن تأثير التكوين والأسلوب البصري في النتيجة.</li></ul></div>
+ </div><div class="footer"><span>AI Content Creation & Visual Communication</span><span>09 / 16</span></div>
+</div></section>
+
+<section class="card c3"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 05</span><span class="pill">المحاضرة 10</span></div><div class="number">10</div>
+ <h2>الصوت والفيديو والمحتوى متعدد الوسائط <span class="english">AI Audio, Video & Multimodal Content</span></h2>
+ <p class="lead">نتعرف على توظيف أدوات الذكاء الاصطناعي في تخطيط وإنتاج محتوى صوتي ومرئي.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">محتوى متعدد الوسائط</span></div>
+ <div class="grid">
+  <div class="panel"><h3>المحتوى الذي سنتعلمه</h3><ul><li>تحويل النص إلى صوت واستخداماته.</li><li>كتابة سيناريوهات قصيرة للفيديو.</li><li>تقسيم السيناريو إلى مشاهد (Storyboarding).</li><li>التعرف على أدوات المحتوى متعدد الوسائط.</li><li>مراجعة جودة المحتوى وملاءمته للهدف والجمهور.</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>تطوير فكرة فيديو قصيرة إلى سيناريو ومخطط مشاهد، مع تجربة مخرج صوتي أو مرئي مناسب.</p></div>
+  <div class="panel task"><h3>Task المحاضرة</h3><p>إعداد مخطط محتوى صوتي أو مرئي قصير يتضمن الفكرة والسيناريو وتسلسل المشاهد.</p></div>
+  <div class="panel review"><h3>مراجعة نهاية المحاضرة</h3><ul><li>سؤال اختيار من متعدد عن وظيفة Storyboarding.</li><li>سؤال «اشرح» عن اختيار الوسيط المناسب لهدف المحتوى.</li></ul></div>
+ </div><div class="footer"><span>AI Content Creation & Visual Communication</span><span>10 / 16</span></div>
+</div></section>
+
+<section class="card c4"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 06</span><span class="pill">المحاضرة 11</span></div><div class="number">11</div>
+ <h2>تحليل الجداول باستخدام AI <span class="english">AI for Spreadsheet Analysis</span></h2>
+ <p class="lead">نستخدم أدوات الذكاء الاصطناعي لفهم بيانات الجداول واستخراج مؤشرات تساعد على التحليل.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">تحليل بيانات</span></div>
+ <div class="grid">
+  <div class="panel"><h3>المحتوى الذي سنتعلمه</h3><ul><li>قراءة الجداول وفهم الأعمدة والصفوف.</li><li>اكتشاف مشكلات البيانات وتنظيمها.</li><li>التعرف على الأنماط والاتجاهات.</li><li>استخدام Excel أو Google Sheets مع أدوات AI.</li><li>صياغة أسئلة تحليلية مناسبة للبيانات.</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>تحليل مجموعة بيانات تدريبية، واستخراج ملخص وملاحظات حول الأنماط والقيم التي تحتاج إلى مراجعة.</p></div>
+  <div class="panel task"><h3>Task المحاضرة</h3><p>تقديم تحليل أولي لجدول بيانات، يتضمن أهم الملاحظات والأسئلة التي يمكن أن تقود إلى تحليل أعمق.</p></div>
+  <div class="panel review"><h3>مراجعة نهاية المحاضرة</h3><ul><li>سؤال اختيار من متعدد عن خطوات تجهيز البيانات للتحليل.</li><li>سؤال «اشرح» عن أهمية فهم البيانات قبل طلب تحليلها.</li></ul></div>
+ </div><div class="footer"><span>AI for Data Analysis & Decision Support</span><span>11 / 16</span></div>
+</div></section>
+
+<section class="card c5"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 06</span><span class="pill">المحاضرة 12</span></div><div class="number">12</div>
+ <h2>تصوير البيانات ودعم القرار <span class="english">Data Visualization & Decision Support</span></h2>
+ <p class="lead">نحوّل نتائج التحليل إلى رسوم ومؤشرات وتوصيات مفهومة، مع توضيح حدود الاستنتاجات.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">تقارير وقرارات</span></div>
+ <div class="grid">
+  <div class="panel"><h3>المحتوى الذي سنتعلمه</h3><ul><li>اختيار الرسم البياني المناسب لنوع البيانات.</li><li>قراءة الرسوم وتفسير النتائج.</li><li>تمييز النتائج عن الافتراضات.</li><li>اكتشاف المبالغة أو التضليل في عرض البيانات.</li><li>إعداد تقرير يدعم اتخاذ القرار.</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>إنشاء تصور بصري لنتائج بيانات تدريبية، ثم كتابة تفسير مختصر لما توضحه وما لا يمكن استنتاجه منها.</p></div>
+  <div class="panel task"><h3>Task المحاضرة</h3><p>إعداد Data Analysis Report يتضمن رسومًا بيانية وتفسيرًا للنتائج وملاحظات على حدود التحليل.</p></div>
+  <div class="panel review"><h3>مراجعة نهاية المحاضرة</h3><ul><li>سؤال اختيار من متعدد عن اختيار الرسم البياني المناسب.</li><li>سؤال «اشرح» عن الفرق بين الارتباط والاستنتاج المؤكد.</li></ul></div>
+ </div><div class="footer"><span>AI for Data Analysis & Decision Support</span><span>12 / 16</span></div>
+</div></section>
+
+<section class="card c6"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 07</span><span class="pill">المحاضرة 13</span></div><div class="number">13</div>
+ <h2>تصميم سير العمل بالذكاء الاصطناعي <span class="english">AI Workflow Design</span></h2>
+ <p class="lead">نتعلم تحليل المهام المتكررة وتصميم خطوات واضحة يمكن دعمها بأدوات الذكاء الاصطناعي.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">تصميم عمليات</span></div>
+ <div class="grid">
+  <div class="panel"><h3>المحتوى الذي سنتعلمه</h3><ul><li>تحليل المهمة وتحديد الخطوات المتكررة.</li><li>فهم Input وProcess وOutput.</li><li>تحديد المواضع المناسبة لاستخدام AI.</li><li>تصميم Workflow واضح وقابل للاختبار.</li><li>تحديد نقاط المراجعة والتدخل البشري (Human Review).</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>رسم سير عمل لمهمة عملية، وتحديد المدخلات والخطوات والمخرجات ونقاط التحقق.</p></div>
+  <div class="panel task"><h3>Task المحاضرة</h3><p>تصميم مخطط No-Code AI Workflow لمهمة متكررة في الدراسة أو العمل.</p></div>
+  <div class="panel review"><h3>مراجعة نهاية المحاضرة</h3><ul><li>سؤال اختيار من متعدد عن مكونات سير العمل.</li><li>سؤال «اشرح» عن أهمية وجود نقطة مراجعة بشرية.</li></ul></div>
+ </div><div class="footer"><span>AI Workflow Automation & Assistants</span><span>13 / 16</span></div>
+</div></section>
+
+<section class="card c7"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 07</span><span class="pill">المحاضرة 14</span></div><div class="number">14</div>
+ <h2>الأتمتة بدون كود والمساعدون الأذكياء <span class="english">No-Code Automation & AI Assistants</span></h2>
+ <p class="lead">نتعرف على بناء عمليات آلية ومساعد متخصص باستخدام أدوات مرئية دون كتابة برمجيات.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">No-Code Lab</span></div>
+ <div class="grid">
+  <div class="panel"><h3>المحتوى الذي سنتعلمه</h3><ul><li>مفاهيم Triggers وActions وConditions.</li><li>ربط خطوات العمل داخل Automation.</li><li>فكرة المساعد المتخصص وتحديد دوره ومهمته.</li><li>تجهيز تعليمات المساعد وحدود استخدامه.</li><li>اختبار الحالات المختلفة ومراجعة النتائج.</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>تصميم نموذج أولي لسير عمل آلي ومساعد متخصص، وتجربة سيناريوهات استخدام مختلفة.</p></div>
+  <div class="panel task"><h3>Task المحاضرة</h3><p>تسليم No-Code AI Workflow مع نموذج أولي (Prototype) لمساعد متخصص في مهمة محددة.</p></div>
+  <div class="panel review"><h3>مراجعة نهاية المحاضرة</h3><ul><li>سؤال اختيار من متعدد عن الفرق بين Trigger وAction.</li><li>سؤال «اشرح» عن كيفية اختبار المساعد قبل الاعتماد عليه.</li></ul></div>
+ </div><div class="footer"><span>AI Workflow Automation & Assistants</span><span>14 / 16</span></div>
+</div></section>
+
+<section class="card c8"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 08</span><span class="pill">المحاضرة 15</span></div><div class="number">15</div>
+ <h2>الاستخدام المسؤول للذكاء الاصطناعي <span class="english">Responsible AI</span></h2>
+ <p class="lead">نتعلم كيف نستخدم الأدوات بوعي، ونحمي البيانات، ونراجع النتائج قبل الاعتماد عليها أو نشرها.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">خصوصية وأمان</span></div>
+ <div class="grid">
+  <div class="panel"><h3>المحتوى الذي سنتعلمه</h3><ul><li>الخصوصية وحماية البيانات عند استخدام الأدوات.</li><li>التحيز في النتائج وكيفية الانتباه له.</li><li>المعلومات غير الدقيقة وطرق التحقق منها.</li><li>الملكية الفكرية وحقوق استخدام المحتوى.</li><li>المراجعة البشرية وحدود الاعتماد على AI.</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>مراجعة حالات استخدام افتراضية، وتحديد مخاطر الخصوصية والدقة والحقوق، ثم اقتراح طريقة استخدام أكثر مسؤولية.</p></div>
+  <div class="panel task"><h3>Task المحاضرة</h3><p>إعداد Responsible AI Checklist شخصية تُستخدم قبل إدخال البيانات أو الاعتماد على مخرجات الأدوات.</p></div>
+  <div class="panel review"><h3>مراجعة نهاية المحاضرة</h3><ul><li>سؤال اختيار من متعدد عن البيانات التي لا ينبغي مشاركتها دون داعٍ.</li><li>سؤال «اشرح» عن دور الإنسان في مراجعة مخرجات AI.</li></ul></div>
+ </div><div class="footer"><span>Responsible AI & Capstone Project</span><span>15 / 16</span></div>
+</div></section>
+
+<section class="card end c1"><div class="card-inner">
+ <div class="eyebrow"><span>MODULE 08</span><span class="pill">المحاضرة 16</span></div><div class="number">16</div>
+ <h2>المشروع التطبيقي النهائي <span class="english">Capstone Project</span></h2>
+ <p class="lead">نجمع المهارات التي اكتسبناها في مشروع عملي يعالج احتياجًا حقيقيًا أو سيناريو مهنيًا واضحًا.</p>
+ <div class="meta"><span class="pill">المدة: 120 دقيقة</span><span class="pill">مشروع وعرض نهائي</span></div>
+ <div class="grid">
+  <div class="panel"><h3>ما الذي سننفذه؟</h3><ul><li>اختيار فكرة المشروع وتحديد المشكلة أو الهدف.</li><li>اختيار أدوات AI المناسبة للمهمة.</li><li>تطبيق Prompting والبحث أو إنشاء المحتوى أو تحليل البيانات حسب طبيعة المشروع.</li><li>مراجعة النتائج والتحقق من جودتها.</li><li>تجهيز عرض مختصر وشرح خطوات التنفيذ.</li></ul></div>
+  <div class="panel"><h3>التطبيق العملي</h3><p>تنفيذ المشروع وعرضه، مع توضيح الأدوات المستخدمة والقرارات التي اتُخذت وكيف تمت مراجعة المخرجات.</p></div>
+  <div class="panel task"><h3>المخرج النهائي</h3><p>Final Professional Capstone Project يوضح قدرة المتدرب على توظيف أدوات الذكاء الاصطناعي في تطبيق مهني متكامل دون برمجة.</p></div>
+  <div class="panel review"><h3>مراجعة وتقييم ختامي</h3><ul><li>سؤال اختيار من متعدد يراجع اختيار الأداة المناسبة للمهمة.</li><li>سؤال «اشرح» عن خطوات التحقق من جودة المشروع ومخرجاته.</li></ul></div>
+ </div><div class="footer"><span>Responsible AI & Capstone Project</span><span>16 / 16</span></div>
+</div></section>
+
+<section class="card c2"><div class="card-inner">
+ <div class="eyebrow"><span>PROGRAM STRUCTURE</span><span class="pill">خريطة البرنامج</span></div>
+ <h2>رحلة التدريب خلال 8 أسابيع</h2>
+ <div class="grid">
+  <div class="panel"><h3>الأسبوع 1</h3><p>أساسيات الذكاء الاصطناعي واختيار النماذج — المحاضرتان 1 و2.</p></div>
+  <div class="panel"><h3>الأسبوع 2</h3><p>هندسة الأوامر والتعامل المتقدم — المحاضرتان 3 و4.</p></div>
+  <div class="panel"><h3>الأسبوع 3</h3><p>البحث وإدارة المستندات والمعرفة — المحاضرتان 5 و6.</p></div>
+  <div class="panel"><h3>الأسبوع 4</h3><p>الإنتاجية والكتابة والعروض التقديمية — المحاضرتان 7 و8.</p></div>
+  <div class="panel"><h3>الأسبوع 5</h3><p>إنشاء الصور والصوت والفيديو — المحاضرتان 9 و10.</p></div>
+  <div class="panel"><h3>الأسبوع 6</h3><p>تحليل البيانات وتصويرها ودعم القرار — المحاضرتان 11 و12.</p></div>
+  <div class="panel"><h3>الأسبوع 7</h3><p>تصميم سير العمل والأتمتة والمساعدون — المحاضرتان 13 و14.</p></div>
+  <div class="panel"><h3>الأسبوع 8</h3><p>الاستخدام المسؤول والمشروع النهائي — المحاضرتان 15 و16.</p></div>
+ </div>
+ <div class="footer"><span>16 محاضرة · 2 محاضرة أسبوعيًا</span><span>32 ساعة تدريبية</span></div>
+</div></section>
+
+<section class="card end c3"><div class="card-inner">
+ <div class="eyebrow"><span>LEARNING OUTCOMES</span><span class="pill">مخرجات البرنامج</span></div>
+ <h2>ماذا ستكون قادرًا على إنجازه؟</h2>
+ <div class="grid">
+  <div class="panel"><h3>Prompt Library</h3><p>مكتبة أوامر شخصية قابلة لإعادة الاستخدام.</p></div>
+  <div class="panel"><h3>Research Brief</h3><p>ملخص بحثي مدعوم بمصادر تم التحقق منها.</p></div>
+  <div class="panel"><h3>Professional Work Package</h3><p>مستندات مهنية وعرض تقديمي منظم.</p></div>
+  <div class="panel"><h3>Creative Content Project</h3><p>محتوى بصري أو صوتي أو مرئي تم تطويره بأدوات AI.</p></div>
+  <div class="panel"><h3>Data Analysis Report</h3><p>تقرير تحليل بيانات يتضمن رسومًا وتفسيرًا للنتائج.</p></div>
+  <div class="panel"><h3>No-Code Workflow</h3><p>نموذج أولي لسير عمل آلي ومساعد متخصص.</p></div>
+  <div class="panel"><h3>Responsible AI Checklist</h3><p>قائمة تحقق للاستخدام الواعي والمسؤول.</p></div>
+  <div class="panel"><h3>Final Capstone</h3><p>مشروع نهائي يجمع المهارات في تطبيق مهني واحد.</p></div>
+ </div>
+ <p class="lead" style="margin-top:22px">AI Mastery — مهارات عملية لاستخدام الذكاء الاصطناعي بوعي واحتراف في الدراسة والعمل.</p>
+ <div id="down" class="footer"><span>&copy;2026-AHMED-ALI</span><span>END OF PROGRAM OVERVIEW</span></div>
+</div></section>
+
+<script>
+const progress=document.getElementById('progress');
+function updateProgress(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+}
+window.addEventListener('scroll',updateProgress,{passive:true});
+window.addEventListener('resize',updateProgress);
+updateProgress();
+</script>
+</body>
+</html>
